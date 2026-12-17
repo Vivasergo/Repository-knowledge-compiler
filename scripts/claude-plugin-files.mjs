@@ -39,26 +39,6 @@ references name operations
 form in owner-facing messages and in documentation you write.
 `;
 
-// Written into the plugin root so agents browsing plugins/rkc see that it is
-// generated. Claude Code does not load it as a skill.
-const generatedReadme = `# RKC Claude Code plugin (generated)
-
-Do not edit files in this directory. \`npm run build:plugin\` regenerates it
-from the RKC repository sources:
-
-- \`skills/\`: the canonical skill templates, adapted by the exact transforms
-  in \`scripts/claude-plugin-files.mjs\`;
-- \`docs/current/RKC-Documentation-Master-Prompt.md\`: copied unchanged;
-- \`packages/core\` and \`packages/bootstrap/src/plugin-cli.ts\`: compiled
-  into \`runtime/\`;
-- \`scripts/claude-plugin-entry.mjs\`: copied to \`scripts/rkc.mjs\`.
-
-Change those sources, run \`npm run build:plugin\`, and commit both.
-\`npm run check\` fails when this directory differs from the generated output.
-Installation, team setup, and updates are described in \`plugins/README.md\`
-of the RKC repository.
-`;
-
 const postOperationStart =
   "After the operation reaches a terminal result, run the installed maintenance";
 
@@ -193,7 +173,8 @@ export async function buildClaudePluginFiles(root) {
     json({
       name: pluginCli.PLUGIN_NAME,
       version,
-      description: bootstrapPackage.description,
+      description:
+        "Map development tasks to source files, tests and project rules. Create, update and audit Markdown documentation with Claude Code.",
       author: { name: bootstrapPackage.author },
       homepage: bootstrapPackage.homepage,
       repository: bootstrapPackage.repository.url
@@ -204,7 +185,12 @@ export async function buildClaudePluginFiles(root) {
     }),
   );
   add("LICENSE", await readText(join(root, "LICENSE")));
-  add("README.md", generatedReadme);
+  for (const name of ["PRIVACY.md", "SECURITY.md"]) {
+    add(name, await readText(join(root, name)));
+  }
+  const listing = join(root, "plugins", "listing");
+  add("README.md", await readText(join(listing, "README.md")));
+  add(".claude-plugin/icon.png", await readFile(join(listing, "icon.png")));
   add(
     "core-manifest.json",
     json({

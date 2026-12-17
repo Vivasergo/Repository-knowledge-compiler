@@ -1,7 +1,7 @@
 {
   "name": "rkc",
-  "version": "2.1.0",
-  "description": "Create, maintain, and audit task-routed Markdown documentation for coding agents.",
+  "version": "2.2.0",
+  "description": "Map development tasks to source files, tests and project rules. Create, update and audit Markdown documentation with Claude Code.",
   "author": {
     "name": "Serhii Vasilikhin"
   },

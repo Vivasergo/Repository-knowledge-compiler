@@ -1,2 +1,4 @@
 # Generated Claude Code plugin: byte-compared with its sources by check:plugin.
 plugins/rkc/** text eol=lf
+plugins/rkc/.claude-plugin/icon.png binary
+plugins/listing/icon.png binary

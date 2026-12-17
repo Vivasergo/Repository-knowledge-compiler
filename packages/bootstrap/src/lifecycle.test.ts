@@ -623,12 +623,16 @@ void test("CLI uninstall requires deliberate confirmation and supports dry-run a
   );
 });
 
+const [major, minor, patch] = FOUNDATION_VERSION.split("-")[0]!.split(".");
+const newerPatch = `${major}.${minor}.${Number(patch) + 1}`;
+const laterPatch = `${major}.${minor}.${Number(patch) + 2}`;
+
 void test("doctor uses the installed core for forced, cached, disabled, and enabled update status", async (context) => {
   const environment = await createTestEnvironment(context);
   await install({ testUserHome: environment.userHome });
 
   const checked = await doctor({
-    latestVersionSource: () => Promise.resolve("2.1.1"),
+    latestVersionSource: () => Promise.resolve(newerPatch),
     mode: "check",
     now: new Date("2026-08-17T08:00:00.000Z"),
     testUserHome: environment.userHome,
@@ -639,7 +643,7 @@ void test("doctor uses the installed core for forced, cached, disabled, and enab
 
   const cached = await doctor({ testUserHome: environment.userHome });
   assert.equal(cached.update.source, "cache");
-  assert.equal(cached.update.latest_version, "2.1.1");
+  assert.equal(cached.update.latest_version, newerPatch);
 
   const disabled = await doctor({
     mode: "disable",
@@ -647,7 +651,7 @@ void test("doctor uses the installed core for forced, cached, disabled, and enab
   });
   assert.equal(disabled.update.automatic_enabled, false);
   const forcedWhileDisabled = await doctor({
-    latestVersionSource: () => Promise.resolve("2.1.2"),
+    latestVersionSource: () => Promise.resolve(laterPatch),
     mode: "check",
     testUserHome: environment.userHome,
   });
@@ -701,7 +705,7 @@ void test("post-operation discovery is terminal-only, best-effort, and notices o
     displayNotice: (notice) => {
       notices.push(notice);
     },
-    latestVersionSource: () => Promise.resolve("2.1.1"),
+    latestVersionSource: () => Promise.resolve(newerPatch),
     operation: "rkc-create-docs",
     terminalResultKnown: false,
     testUserHome: environment.userHome,
@@ -713,7 +717,7 @@ void test("post-operation discovery is terminal-only, best-effort, and notices o
     displayNotice: (notice) => {
       notices.push(notice);
     },
-    latestVersionSource: () => Promise.resolve("2.1.1"),
+    latestVersionSource: () => Promise.resolve(newerPatch),
     now: new Date("2026-08-17T08:00:00.000Z"),
     operation: "rkc-create-docs",
     terminalResultKnown: true,
@@ -726,7 +730,10 @@ void test("post-operation discovery is terminal-only, best-effort, and notices o
     notices[0] ?? "",
     new RegExp(`Installed: ${escapeRegExp(FOUNDATION_VERSION)}`, "u"),
   );
-  assert.match(notices[0] ?? "", /Available: 2\.1\.1/u);
+  assert.match(
+    notices[0] ?? "",
+    new RegExp(`Available: ${escapeRegExp(newerPatch)}`, "u"),
+  );
   assert.doesNotMatch(notices[0] ?? "", /major-version update/u);
   assert.match(notices[0] ?? "", /No update was installed automatically/u);
   assert.match(
@@ -738,7 +745,7 @@ void test("post-operation discovery is terminal-only, best-effort, and notices o
     displayNotice: (notice) => {
       notices.push(notice);
     },
-    latestVersionSource: () => Promise.resolve("2.1.1"),
+    latestVersionSource: () => Promise.resolve(newerPatch),
     now: new Date("2026-08-18T08:00:00.000Z"),
     operation: "rkc-audit-docs",
     terminalResultKnown: true,
@@ -752,7 +759,7 @@ void test("post-operation discovery is terminal-only, best-effort, and notices o
     displayNotice: () => {
       throw new Error("host output unavailable");
     },
-    latestVersionSource: () => Promise.resolve("2.2.0"),
+    latestVersionSource: () => Promise.resolve(laterPatch),
     now: new Date("2026-08-25T08:00:00.000Z"),
     operation: "rkc-update-docs",
     terminalResultKnown: true,

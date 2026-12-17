@@ -113,6 +113,8 @@ plugin named `rkc` provides conflicting `/rkc:*` skills.
 `plugins/rkc` is generated; do not edit it by hand. `npm run build:plugin`
 assembles it from:
 
+- Root `PRIVACY.md` and `SECURITY.md` — bundled guidance for offline use;
+- `plugins/listing/` — public README and square PNG icon, copied into the plugin by the generator;
 - `skills/` — the canonical skill templates, adapted by the exact transforms
   in `scripts/claude-plugin-files.mjs`;
 - `docs/current/RKC-Documentation-Master-Prompt.md` — copied unchanged;

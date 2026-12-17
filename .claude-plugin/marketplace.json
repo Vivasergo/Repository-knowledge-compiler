@@ -11,7 +11,7 @@
     {
       "name": "rkc",
       "source": "./plugins/rkc",
-      "description": "Create, maintain, and audit task-routed Markdown documentation for coding agents.",
+      "description": "Map development tasks to source files, tests and project rules. Create, update and audit Markdown documentation with Claude Code.",
       "homepage": "https://github.com/Vivasergo/Repository-knowledge-compiler#readme",
       "license": "MIT",
       "category": "documentation"

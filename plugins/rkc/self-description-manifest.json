@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "product": "Repository Knowledge Compiler",
-  "distribution_version": "2.1.0",
+  "distribution_version": "2.2.0",
   "documentation_prompt_version": "RKC-DOCS-CREATE-2.14",
   "skills": [
     "rkc-help",

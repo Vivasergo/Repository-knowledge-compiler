@@ -5,6 +5,17 @@ and `docs/current/RKC-Documentation-Master-Prompt.md` as needed for the current
 task. Check source and tests for actual behavior. The Markdown-first workflow
 and protected mutation boundary are the product contract.
 
+## Owner approval
+
+Work only within the scope explicitly approved by the project owner. Before
+any material decision or change, explain what would change, why, the risks,
+and the impact on existing users and both distributions. Wait for explicit
+owner approval before implementing it. This includes architecture, canonical
+sources, skill behavior, core and runtime contents, packaging, releases,
+merges and publication. A general request to continue does not authorize
+additional changes outside the agreed scope. Apply this rule to delegated
+work as well.
+
 ## Branch workflow
 
 - Keep `main` at the latest accepted and validated RKC source. Start each new
