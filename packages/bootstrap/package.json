@@ -1,6 +1,6 @@
 {
   "name": "repository-knowledge-compiler",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Create, maintain, and audit task-routed Markdown documentation for coding agents.",
   "keywords": [
     "repository-documentation",
@@ -45,6 +45,10 @@
     "dist/help.js.map",
     "dist/help.d.ts",
     "dist/help.d.ts.map",
+    "dist/user-home.js",
+    "dist/user-home.js.map",
+    "dist/user-home.d.ts",
+    "dist/user-home.d.ts.map",
     "dist/lifecycle.js",
     "dist/lifecycle.js.map",
     "dist/lifecycle.d.ts",

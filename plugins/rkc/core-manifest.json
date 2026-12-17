@@ -2,7 +2,7 @@
   "format_version": 1,
   "package_name": "repository-knowledge-compiler",
   "distribution": "claude-code-plugin",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "core_package": "runtime/core",
   "plugin_entry": "scripts/rkc.mjs",
   "self_description_manifest": "self-description-manifest.json",

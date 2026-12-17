@@ -18,7 +18,7 @@ const skillNames = {
 };
 const bootstrapRuntime = [
   "identity.js",
-  "lifecycle.js",
+  "user-home.js",
   "research-workspace.js",
   "plugin-cli.js",
 ];
@@ -37,26 +37,6 @@ Code's plugin manager installs, updates, and removes it. The master prompt and
 references name operations
 \`/rkc-<operation>\`; this plugin invokes them as \`/rkc:<operation>\`. Use that
 form in owner-facing messages and in documentation you write.
-`;
-
-// Written into the plugin root so agents browsing plugins/rkc see that it is
-// generated. Claude Code does not load it as a skill.
-const generatedReadme = `# RKC Claude Code plugin (generated)
-
-Do not edit files in this directory. \`npm run build:plugin\` regenerates it
-from the RKC repository sources:
-
-- \`skills/\`: the canonical skill templates, adapted by the exact transforms
-  in \`scripts/claude-plugin-files.mjs\`;
-- \`docs/current/RKC-Documentation-Master-Prompt.md\`: copied unchanged;
-- \`packages/core\` and \`packages/bootstrap/src/plugin-cli.ts\`: compiled
-  into \`runtime/\`;
-- \`scripts/claude-plugin-entry.mjs\`: copied to \`scripts/rkc.mjs\`.
-
-Change those sources, run \`npm run build:plugin\`, and commit both.
-\`npm run check\` fails when this directory differs from the generated output.
-Installation, team setup, and updates are described in \`plugins/README.md\`
-of the RKC repository.
 `;
 
 const postOperationStart =
@@ -193,7 +173,8 @@ export async function buildClaudePluginFiles(root) {
     json({
       name: pluginCli.PLUGIN_NAME,
       version,
-      description: bootstrapPackage.description,
+      description:
+        "Map development tasks to source files, tests and project rules. Create, update and audit Markdown documentation with Claude Code.",
       author: { name: bootstrapPackage.author },
       homepage: bootstrapPackage.homepage,
       repository: bootstrapPackage.repository.url
@@ -204,7 +185,12 @@ export async function buildClaudePluginFiles(root) {
     }),
   );
   add("LICENSE", await readText(join(root, "LICENSE")));
-  add("README.md", generatedReadme);
+  for (const name of ["PRIVACY.md", "SECURITY.md"]) {
+    add(name, await readText(join(root, name)));
+  }
+  const listing = join(root, "plugins", "listing");
+  add("README.md", await readText(join(listing, "README.md")));
+  add(".claude-plugin/icon.png", await readFile(join(listing, "icon.png")));
   add(
     "core-manifest.json",
     json({
@@ -219,9 +205,15 @@ export async function buildClaudePluginFiles(root) {
       documentation_prompt_version: promptVersion,
     }),
   );
+  const description = core.createSelfDescriptionManifest(version);
   add(
     pluginCli.PLUGIN_SELF_DESCRIPTION_MANIFEST,
-    json(core.createSelfDescriptionManifest(version)),
+    json({
+      ...description,
+      capabilities: description.capabilities.filter(
+        (name) => name !== "installed_runtime_update_discovery",
+      ),
+    }),
   );
   // The prompt stays byte-identical so its version identifier is not forked.
   add(pluginCli.PLUGIN_DOCUMENTATION_MASTER_PROMPT, prompt);
@@ -265,17 +257,15 @@ export async function buildClaudePluginFiles(root) {
   }
 
   add("runtime/package.json", json({ private: true, type: "module" }));
-  const coreSources = await listFiles(join(root, "packages", "core", "src"));
-  for (const source of coreSources) {
-    if (!source.endsWith(".ts") || source.endsWith(".test.ts")) continue;
-    const relativePath = toPosix(
-      relative(join(root, "packages", "core", "src"), source),
-    ).replace(/\.ts$/u, ".js");
-    add(
-      `runtime/core/${relativePath}`,
-      await readEmitted(join(root, "packages", "core", "dist", relativePath)),
-    );
-  }
+  // The plugin calls only the Markdown checker. The full core entry also
+  // exports npm update discovery and repository mutation helpers.
+  const checker = "markdown-checks.js";
+  add(
+    `runtime/core/documentation/${checker}`,
+    await readEmitted(
+      join(root, "packages", "core", "dist", "documentation", checker),
+    ),
+  );
   for (const name of bootstrapRuntime) {
     add(
       `runtime/bootstrap/${name}`,

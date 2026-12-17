@@ -61,8 +61,25 @@ try {
     mkdir(join(docsRepository, "docs", "ai", "flows"), { recursive: true }),
   ]);
   await cp(committedPlugin, pluginRoot, { recursive: true });
+  for (const excluded of [
+    "bootstrap/lifecycle.js",
+    "core/lifecycle/update-discovery.js",
+  ]) {
+    await assert.rejects(readFile(join(pluginRoot, "runtime", excluded)), {
+      code: "ENOENT",
+    });
+  }
+  for (const name of ["PRIVACY.md", "SECURITY.md"]) {
+    assert.ok((await readFile(join(pluginRoot, name), "utf8")).length > 0);
+  }
+  const description = JSON.parse(
+    await readFile(join(pluginRoot, "self-description-manifest.json"), "utf8"),
+  );
+  assert.ok(
+    !description.capabilities.includes("installed_runtime_update_discovery"),
+  );
   const { TEST_ROOT_MARKER, TEST_USER_HOME_VARIABLE } = await import(
-    pathToFileURL(join(pluginRoot, "runtime", "bootstrap", "lifecycle.js")).href
+    pathToFileURL(join(pluginRoot, "runtime", "bootstrap", "user-home.js")).href
   );
   await writeFile(
     join(root, TEST_ROOT_MARKER),

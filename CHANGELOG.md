@@ -1,6 +1,10 @@
 # Changelog
 
-## 2.2.0 - 2026-10-19
+## Unreleased
+
+- Add a plugin icon, usage examples, and bundled privacy and security notes.
+- Ship only the Markdown checker and local helpers in the plugin runtime.
+  The npm installation retains its update and maintenance commands.
 
 - Add a Claude Code plugin marketplace. The `rkc` plugin from the
   `repository-knowledge-compiler` marketplace installs the same skills, master

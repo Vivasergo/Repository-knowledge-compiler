@@ -27,8 +27,8 @@ independently routed responsibilities over broad merged documents; research
 assignment count never determines file count. Preserve non-obvious core contracts
 rather than replacing them with source-only routes. The master remains authoritative for content,
 evidence strength, document selection, uncertainty, source protection and
-completion rules. This is an unpublished release candidate for one final full-repository control
-run. Delete this run's notes after successful completion unless the owner explicitly
+completion rules.
+Delete this run's notes after successful completion unless the owner explicitly
 requests retention for a control run or diagnosis. Preserve interrupted or blocked
 work. Create its research workspace automatically after ordinary
 preflight approval; no extra owner request for notes is needed.
