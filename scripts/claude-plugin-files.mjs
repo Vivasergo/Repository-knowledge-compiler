@@ -18,7 +18,7 @@ const skillNames = {
 };
 const bootstrapRuntime = [
   "identity.js",
-  "user-home.js",
+  "lifecycle.js",
   "research-workspace.js",
   "plugin-cli.js",
 ];
@@ -205,15 +205,9 @@ export async function buildClaudePluginFiles(root) {
       documentation_prompt_version: promptVersion,
     }),
   );
-  const description = core.createSelfDescriptionManifest(version);
   add(
     pluginCli.PLUGIN_SELF_DESCRIPTION_MANIFEST,
-    json({
-      ...description,
-      capabilities: description.capabilities.filter(
-        (name) => name !== "installed_runtime_update_discovery",
-      ),
-    }),
+    json(core.createSelfDescriptionManifest(version)),
   );
   // The prompt stays byte-identical so its version identifier is not forked.
   add(pluginCli.PLUGIN_DOCUMENTATION_MASTER_PROMPT, prompt);
@@ -257,15 +251,17 @@ export async function buildClaudePluginFiles(root) {
   }
 
   add("runtime/package.json", json({ private: true, type: "module" }));
-  // The plugin calls only the Markdown checker. The full core entry also
-  // exports npm update discovery and repository mutation helpers.
-  const checker = "markdown-checks.js";
-  add(
-    `runtime/core/documentation/${checker}`,
-    await readEmitted(
-      join(root, "packages", "core", "dist", "documentation", checker),
-    ),
-  );
+  const coreSources = await listFiles(join(root, "packages", "core", "src"));
+  for (const source of coreSources) {
+    if (!source.endsWith(".ts") || source.endsWith(".test.ts")) continue;
+    const relativePath = toPosix(
+      relative(join(root, "packages", "core", "src"), source),
+    ).replace(/\.ts$/u, ".js");
+    add(
+      `runtime/core/${relativePath}`,
+      await readEmitted(join(root, "packages", "core", "dist", relativePath)),
+    );
+  }
   for (const name of bootstrapRuntime) {
     add(
       `runtime/bootstrap/${name}`,

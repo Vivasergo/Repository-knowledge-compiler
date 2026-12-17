@@ -97,7 +97,6 @@ async function copyInstalledHostBoundaryRuntime() {
   await mkdir(join(target, "dist"), { recursive: true });
   for (const entry of [
     "identity.js",
-    "user-home.js",
     "lifecycle.js",
     "maintenance.js",
     "post-operation.js",

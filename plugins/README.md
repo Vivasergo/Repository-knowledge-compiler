@@ -118,7 +118,7 @@ assembles it from:
 - `skills/` — the canonical skill templates, adapted by the exact transforms
   in `scripts/claude-plugin-files.mjs`;
 - `docs/current/RKC-Documentation-Master-Prompt.md` — copied unchanged;
-- The Markdown checker from `packages/core` and the plugin runtime in
+- `packages/core` and the plugin runtime in
   `packages/bootstrap/src/plugin-cli.ts` — compiled JavaScript under
   `runtime/`;
 - `scripts/claude-plugin-entry.mjs` — the `scripts/rkc.mjs` entry.

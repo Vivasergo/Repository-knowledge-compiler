@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { BOOTSTRAP_PACKAGE_NAME, FOUNDATION_VERSION } from "./identity.js";
-import { resolveUserHome, TEST_USER_HOME_VARIABLE } from "./user-home.js";
+import { resolveUserHome, TEST_USER_HOME_VARIABLE } from "./lifecycle.js";
 import { runResearchNotesCommand } from "./research-workspace.js";
 
 // Runtime of the generated Claude Code plugin (plugins/rkc). It is not part of
@@ -187,12 +187,7 @@ export async function verifyPluginIdentity(
 }
 
 async function loadPluginCore(pluginRoot: string): Promise<PluginCoreModule> {
-  const entry = join(
-    pluginRoot,
-    PLUGIN_CORE_PACKAGE,
-    "documentation",
-    "markdown-checks.js",
-  );
+  const entry = join(pluginRoot, PLUGIN_CORE_PACKAGE, "index.js");
   const loaded: unknown = await import(pathToFileURL(entry).href);
   if (
     typeof loaded !== "object" ||

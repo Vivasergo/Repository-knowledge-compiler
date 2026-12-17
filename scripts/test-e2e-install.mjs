@@ -222,8 +222,6 @@ function assertPackageContents(metadata) {
     "LICENSE",
     "dist/cli.js",
     "dist/lifecycle.js",
-    "dist/user-home.js",
-    "payload/node_modules/repository-knowledge-compiler/dist/user-home.js",
     "payload/payload-manifest.json",
     "payload/self-description-manifest.json",
     "payload/documentation/RKC-Documentation-Master-Prompt.md",

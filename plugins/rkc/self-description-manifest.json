@@ -14,6 +14,7 @@
     "documentation_maintenance",
     "documentation_audit",
     "read_only_help",
+    "installed_runtime_update_discovery",
     "versioned_markdown_documentation_protocol"
   ],
   "topics": [
